@@ -63,6 +63,9 @@ const services = [
   },
 ];
 
+const arrowClass =
+  "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-brand-teal shadow-md transition-colors hover:bg-brand-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal";
+
 export function Services() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
@@ -82,9 +85,12 @@ export function Services() {
   }
 
   return (
-    <section id="services" className="bg-[#003D4C] py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold mb-12 text-white" data-aos="fade-down">
+    <section id="services" className="bg-brand-teal py-20 md:py-24">
+      <div className="container">
+        <h2
+          className="mb-10 text-3xl font-semibold tracking-tight text-white md:mb-12 md:text-4xl"
+          data-aos="fade-down"
+        >
           Nossos Serviços
         </h2>
 
@@ -94,30 +100,27 @@ export function Services() {
               {services.map((item, index) => (
                 <div
                   key={index}
-                  className="flex-[0_0_100%] min-w-0 lg:flex-[0_0_calc(100%/3)] px-3"
+                  className="min-w-0 flex-[0_0_100%] px-3 lg:flex-[0_0_calc(100%/3)]"
                 >
-                  <article className="bg-[#df7b3d] text-white rounded-2xl p-6 space-y-4 h-full flex flex-col">
-                    <div className="flex-1 flex items-start justify-between">
-                      <div className="flex gap-3">
-                        <span className="text-3xl">{item.icon}</span>
-                        <div>
-                          <h3 className="font-bold text-xl my-1">
-                            {item.title}
-                          </h3>
-                          <p className="text-white-400 text-sm select-none">
-                            {item.description}
-                          </p>
-                        </div>
-                      </div>
+                  <article className="flex h-full flex-col rounded-2xl bg-white p-6 text-foreground shadow-sm">
+                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-terracotta/15 text-brand-terracotta [&_svg]:h-6 [&_svg]:w-6">
+                      {item.icon}
                     </div>
+                    <h3 className="text-lg font-semibold text-brand-teal">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/75">
+                      {item.description}
+                    </p>
 
-                    <div className="border-t border-gray-700 pt-4 flex items-center justify-between">
+                    <div className="mt-6 border-t border-border pt-4">
                       <a
                         target="_blank"
+                        rel="noopener noreferrer"
                         href={`https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações sobre ${item.title}.`}
-                        className="flex items-center justify-center gap-2 hover:bg-orange-300 px-4 py-1 rounded-md duration-300"
+                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-brand-whatsapp transition-colors hover:bg-brand-whatsapp/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-whatsapp"
                       >
-                        <WhatsappLogo className="w-5 h-5" />
+                        <WhatsappLogo className="h-5 w-5" />
                         Entrar em contato
                       </a>
                     </div>
@@ -128,17 +131,21 @@ export function Services() {
           </div>
 
           <button
-            className="bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute left-3 -translate-y-1/2 -translate-x-1/2 top-1/2 z-10"
+            type="button"
+            aria-label="Serviço anterior"
+            className={`${arrowClass} absolute left-0 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2`}
             onClick={scrollPrev}
           >
-            <ChevronLeft className="w-6 h-6 text-gray-600" />
+            <ChevronLeft className="h-5 w-5" />
           </button>
 
           <button
-            className="bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute -right-6 -translate-y-1/2 -translate-x-1/2 top-1/2 z-10"
+            type="button"
+            aria-label="Próximo serviço"
+            className={`${arrowClass} absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2`}
             onClick={scrollNext}
           >
-            <ChevronRight className="w-6 h-6 text-gray-600" />
+            <ChevronRight className="h-5 w-5" />
           </button>
         </div>
       </div>

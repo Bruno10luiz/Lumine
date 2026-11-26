@@ -1,17 +1,16 @@
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
-import {
-  Phone,
-  Siren
-
-} from "lucide-react";
+import { Phone, Siren } from "lucide-react";
 import catdogImg from "../../../public/catdog-home.webp";
 import catImg from "../../../public/bg-hero.webp";
 import Image from "next/image";
 
+const ctaClass =
+  "flex w-full items-center justify-center gap-3 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal";
+
 export function Hero() {
   return (
-    <section className="bg-[#003D4C] text-white relative overflow-hidden">
-      <div>
+    <section className="relative overflow-hidden bg-brand-teal text-white">
+      <div className="absolute inset-0 lg:hidden">
         <Image
           src={catdogImg}
           alt="Foto cachorro e gato"
@@ -21,35 +20,41 @@ export function Hero() {
           loading="eager"
           decoding="sync"
           priority
-          className="object-cover opacity-60 lg:hidden"
+          className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-black opacity-40 md:hidden"></div>
+        <div className="absolute inset-0 bg-brand-teal/55 md:hidden"></div>
       </div>
 
-      <div className="container  mx-auto pt-16 pb-16 md:pb-0 px-4 relative ">
-        <article className="grid grid-cols-1 lg:grid-cols-2 gap-9 ">
+      <div className="container relative pb-16 pt-16 md:pb-0 md:pt-20 lg:pt-24">
+        <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
             <h1
-              className="text-3xl md:text-4xl lg:text-5xl font-bold leading-10"
+              className="text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl"
               data-aos="fade-down"
             >
               Clínica Veterinária em Uberlândia
-
             </h1>
 
-            <p className="lg:text-lg" data-aos="fade-down">
+            <p
+              className="text-lg text-white/90 md:text-xl"
+              data-aos="fade-down"
+            >
               Atendimento Personalizado e de Qualidade
             </p>
-            <p className="lg:text-lg" data-aos="fade-down">Consultas • Cirurgias • Internação • Exames • Castrações • Raio X • Ultrassom
+            <p
+              className="max-w-xl text-base leading-relaxed text-white/80"
+              data-aos="fade-down"
+            >
+              Consultas • Cirurgias • Internação • Exames • Castrações • Raio X • Ultrassom
             </p>
-            <div className="grid grid-cols-1 gap-4 w-full max-w-sm">
+            <div className="grid w-full max-w-sm grid-cols-1 gap-3">
               <a
                 data-aos="fade-up"
                 href="tel:+553432344952"
                 target="_blank"
-                className="bg-white text-blue-900 border-black px-6 py-3 rounded-xl font-semibold flex items-center justify-center gap-3 shadow-md hover:bg-blue-100 hover:scale-[1.02] transition-all duration-300"
+                className={`${ctaClass} bg-white text-brand-teal hover:bg-white/90`}
               >
-                <Phone className="w-5 h-5" />
+                <Phone className="h-5 w-5" />
                 LIGAR AGORA
               </a>
 
@@ -57,9 +62,10 @@ export function Hero() {
                 data-aos="fade-up"
                 href="https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações"
                 target="_blank"
-                className="bg-green-500 text-white px-6 py-3 rounded-xl font-semibold flex items-center justify-center gap-3 shadow-md hover:bg-green-600 hover:scale-[1.02] transition-all duration-300"
+                rel="noopener noreferrer"
+                className={`${ctaClass} bg-brand-whatsapp text-white hover:bg-brand-whatsapp/90`}
               >
-                <WhatsappLogo className="w-5 h-5" />
+                <WhatsappLogo className="h-5 w-5" />
                 FALAR NO WHATSAPP
               </a>
 
@@ -67,42 +73,44 @@ export function Hero() {
                 data-aos="fade-up"
                 href="tel:+553432344952"
                 target="_blank"
-                className="bg-red-500 text-white px-6 py-3 rounded-xl font-semibold flex items-center justify-center gap-3 shadow-md hover:bg-red-600 hover:scale-[1.02] transition-all duration-300"
+                className={`${ctaClass} bg-red-600 text-white hover:bg-red-700`}
               >
-                <Siren className="w-5 h-5" />
+                <Siren className="h-5 w-5" />
                 EMERGÊNCIA
               </a>
             </div>
-            <a href="https://maps.app.goo.gl/56ysj3ahtctaD3Df6" target="_blank">
-              <h4 className="mt-5">Avenida Oscarina Cunha Chaves, 343 - Patrimônio, Uberlândia, Minas Gerais</h4>
+            <a
+              href="https://maps.app.goo.gl/56ysj3ahtctaD3Df6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal"
+            >
+              <h4 className="text-sm font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline">
+                Avenida Oscarina Cunha Chaves, 343 - Patrimônio, Uberlândia, Minas Gerais
+              </h4>
             </a>
 
-            <div className="mt-8">
-              <div className="flex mt-4 ">
-                <div className="w-32 hidden lg:block">
-                  <Image
-                    src={catImg}
-                    alt="foto do gato"
-                    quality={100}
-                    className="object-fill"
-                  />
-                </div>
-              </div>
+            <div className="hidden w-28 lg:block">
+              <Image
+                src={catImg}
+                alt="foto do gato"
+                quality={100}
+                className="h-auto w-full rounded-2xl object-cover"
+              />
             </div>
           </div>
 
-          <div className="hidden md:block h-full relative">
+          <div className="relative hidden h-full min-h-[26rem] md:block lg:min-h-[32rem]">
             <Image
               src={catdogImg}
               alt="foto gato e cachorro"
-              className="object-contain"
+              className="object-contain object-bottom"
               fill
               sizes="(max-width: 768px) 0vw, 50vw"
               quality={100}
               priority
             />
           </div>
-
         </article>
       </div>
     </section>

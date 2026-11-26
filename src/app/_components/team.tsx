@@ -28,6 +28,9 @@ const feedbacks = [
   },
 ];
 
+const arrowClass =
+  "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-brand-teal shadow-md transition-colors hover:bg-brand-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2";
+
 export function Team() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
@@ -42,55 +45,47 @@ export function Team() {
   }
 
   return (
-    <section className="bg-[#FDF6EC] py-8 h-full ">
-      <div className="container mx-auto px-4 tex-">
+    <section className="bg-brand-cream py-20 md:py-24">
+      <div className="container">
         <h2
-          className="text-3xl md:text-4xl font-bold text-center mt-20 mb-8"
+          className="mb-10 text-center text-3xl font-semibold tracking-tight text-brand-teal md:text-4xl"
           data-aos="fade-down"
         >
           Nossos profissionais
         </h2>
 
-        <div
-          className="relative max-w-4xl h-auto mx-auto"
-          data-aos="fade-right"
-        >
+        <div className="relative mx-auto max-w-4xl" data-aos="fade-right">
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
               {feedbacks.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex-[0_0_100%] md:h-96 min-w-0 px-3"
-                >
-                  <article className="bg-[#003D4C] text-white rounded-2xl h-full flex flex-col md:flex-row gap-7 p-6 md:h-72  text-center">
-                    <div className="h-48 w-48 md:h-50 md:w-40 md:h-full rounded-2xl flex justify-center items-center mx-auto md:mx-0">
-                      <Image
-                        src={item.image}
-                        alt={item.vet}
-                        className="rounded-2xl object-cover h-64"
-                      />
-                    </div>
+                <div key={index} className="min-w-0 flex-[0_0_100%] px-3">
+                  <article className="flex h-full flex-col items-center gap-6 rounded-2xl bg-brand-teal p-6 text-center text-white shadow-sm md:flex-row md:items-center md:p-8 md:text-left">
+                    <Image
+                      src={item.image}
+                      alt={item.vet}
+                      className="h-56 w-44 shrink-0 rounded-2xl object-cover"
+                    />
 
-                    <div className="w-full md:w-[60%] text-center md:text-left">
-                      <h2 className="font-bold text-xl md:text-2xl">
+                    <div className="w-full">
+                      <h2 className="text-2xl font-semibold tracking-tight">
                         {item.vet}
                       </h2>
 
-                      <ul className="space-y-2 mt-4">
-                        <li className="flex items-center gap-2 justify-center md:justify-start">
-                          <Check className="text-[#ff6600]" />
+                      <ul className="mt-4 space-y-2.5">
+                        <li className="flex items-start justify-center gap-2.5 text-sm leading-relaxed text-white/90 md:justify-start">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-terracotta" />
                           {item.tech1}
                         </li>
-                        <li className="flex items-center gap-2 justify-center md:justify-start">
-                          <Check className="text-[#ff6600]" />
+                        <li className="flex items-start justify-center gap-2.5 text-sm leading-relaxed text-white/90 md:justify-start">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-terracotta" />
                           {item.tech2}
                         </li>
-                        <li className="flex items-center gap-2 justify-center md:justify-start">
-                          <Check className="text-[#ff6600]" />
+                        <li className="flex items-start justify-center gap-2.5 text-sm leading-relaxed text-white/90 md:justify-start">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-terracotta" />
                           {item.tech3}
                         </li>
-                        <li className="flex items-center gap-2 justify-center md:justify-start">
-                          <Check className="text-[#ff6600]" />
+                        <li className="flex items-start justify-center gap-2.5 text-sm leading-relaxed text-white/90 md:justify-start">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-terracotta" />
                           {item.tech4}
                         </li>
                       </ul>
@@ -104,17 +99,21 @@ export function Team() {
           {feedbacks.length > 1 && (
             <>
               <button
-                className="bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute left-3 -translate-y-1/2 -translate-x-1/2 top-1/3 z-10 md:block "
+                type="button"
+                aria-label="Profissional anterior"
+                className={`${arrowClass} absolute left-0 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2`}
                 onClick={scrollPrev}
               >
-                <ChevronLeft className="w-6 h-6 text-gray-600" />
+                <ChevronLeft className="h-5 w-5" />
               </button>
 
               <button
-                className="bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute -right-6 -translate-y-1/2 -translate-x-1/2 top-1/3  z-10 md:block "
+                type="button"
+                aria-label="Próximo profissional"
+                className={`${arrowClass} absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2`}
                 onClick={scrollNext}
               >
-                <ChevronRight className="w-6 h-6 text-gray-600" />
+                <ChevronRight className="h-5 w-5" />
               </button>
             </>
           )}

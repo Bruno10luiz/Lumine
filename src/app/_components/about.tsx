@@ -6,22 +6,22 @@ import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 
 export function About() {
   return (
-    <section id="about" className="bg-[#FDF6EC] py-16 overflow-hidden">
-      <div className="container px-4 mx-auto ">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="relative " data-aos="fade-left">
-            <div className="relative w-full h-[400px] rounded-3xl overflow-hidden">
+    <section id="about" className="overflow-hidden bg-brand-cream py-20 md:py-24">
+      <div className="container">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative" data-aos="fade-left">
+            <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
               <Image
                 src={about1Img}
                 alt="Foto Fachada da clínica"
                 fill
                 quality={100}
-                className="object-cover hover:scale-110 duration-1000"
+                className="object-cover duration-700 hover:scale-105"
                 priority
               />
             </div>
 
-            <div className="absolute w-40 h-40 right-4 -bottom-8 border-4 overflow-hidden rounded-lg border-white">
+            <div className="absolute bottom-4 right-4 h-40 w-40 overflow-hidden rounded-2xl border-4 border-white shadow-lg">
               <Image
                 src={about2Img}
                 alt="Foto de cachorro 2"
@@ -29,16 +29,19 @@ export function About() {
                 quality={100}
                 priority
                 data-aos="fade-down"
+                className="object-cover"
               />
             </div>
           </div>
 
-          <div className="space-y-6 mt-10">
-            <h2 className="text-4xl font-bold" data-aos="fade-right">
-              {" "}
+          <div className="space-y-6">
+            <h2
+              className="text-3xl font-semibold tracking-tight text-brand-teal md:text-4xl"
+              data-aos="fade-right"
+            >
               SOBRE NÓS
             </h2>
-            <p data-aos="fade-right">
+            <p className="leading-relaxed text-foreground/80" data-aos="fade-right">
               Na Lúmine, nosso compromisso é com a saúde e o bem-estar do seu pet.
               Contamos com uma equipe de médicos veterinários qualificados e uma
               estrutura moderna para oferecer assistência de qualidade, desde
@@ -47,35 +50,36 @@ export function About() {
               melhor cuidado para o seu companheiro.
             </p>
             <ul className="space-y-4">
-              <li className="flex items-center gap-2" data-aos="fade-right">
-                <Check className="text-[#33833a]" />
+              <li className="flex items-start gap-3" data-aos="fade-right">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" />
                 Atendimento humanizado e personalizado.
               </li>
-              <li className="flex items-center gap-2" data-aos="fade-left">
-                <Check className="text-[#33833a]" />
+              <li className="flex items-start gap-3" data-aos="fade-left">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" />
                 Uso de tecnologia e inovação para diagnósticos e tratamentos.
               </li>
-              <li className="flex items-center gap-2" data-aos="fade-right">
-                <Check className="text-[#33833a]" />
+              <li className="flex items-start gap-3" data-aos="fade-right">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" />
                 Ambiente seguro e acolhedor para os pets e seus tutores.
               </li>
             </ul>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 data-aos="fade-left"
                 href="https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações"
                 target="_blank"
-                className="bg-[#3de85a] text white flex items-center justify-center w-fit gap-2 px-4 py-2 rounded-md"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-brand-whatsapp px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-whatsapp/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-whatsapp focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream"
               >
-                <WhatsappLogo className="w-8 h-8 text-white " />
+                <WhatsappLogo className="h-5 w-5 text-white" />
                 Contato via Whatsapp
               </a>
               <a
                 data-aos="fade-left"
                 href="#endereco"
-                className=" text white flex items-center justify-center w-fit gap-2 px-4 py-2 rounded-md"
+                className="inline-flex w-fit items-center justify-center gap-2 rounded-xl border border-brand-teal/20 bg-white px-4 py-2.5 text-sm font-medium text-brand-teal shadow-sm transition-colors hover:border-brand-teal/40 hover:bg-brand-teal/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream"
               >
-                <MapPin className="w-8 h-8 text-black " />
+                <MapPin className="h-5 w-5" />
                 Visite-nos e conheça nossa clínica!
               </a>
             </div>

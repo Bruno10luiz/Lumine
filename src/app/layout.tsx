@@ -1,7 +1,6 @@
 import Script from "next/script";
 import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import { AosInit } from "./_components/aos-init";
 import React from "react";
 
@@ -22,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt">
+    <html lang="pt" className="scroll-smooth">
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -36,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <noscript>
           <iframe
