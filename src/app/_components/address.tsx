@@ -6,7 +6,7 @@ export function Address() {
   return (
     <div
       id="endereco"
-      className="flex w-full flex-col items-center bg-brand-teal px-4 py-20 text-center text-white md:py-24"
+      className="flex w-full flex-col items-center overflow-x-hidden bg-brand-teal px-4 py-20 text-center text-white md:py-24"
     >
       <div className="mx-auto flex max-w-3xl flex-col items-center">
         <h2

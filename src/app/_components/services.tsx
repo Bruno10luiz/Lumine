@@ -85,7 +85,7 @@ export function Services() {
   }
 
   return (
-    <section id="services" className="bg-brand-teal py-20 md:py-24">
+    <section id="services" className="overflow-x-hidden bg-brand-teal py-20 md:py-24">
       <div className="container">
         <h2
           className="mb-10 text-3xl font-semibold tracking-tight text-white md:mb-12 md:text-4xl"
@@ -133,7 +133,7 @@ export function Services() {
           <button
             type="button"
             aria-label="Serviço anterior"
-            className={`${arrowClass} absolute left-0 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2`}
+            className={`${arrowClass} absolute left-2 top-1/2 z-10 -translate-y-1/2`}
             onClick={scrollPrev}
           >
             <ChevronLeft className="h-5 w-5" />
@@ -142,7 +142,7 @@ export function Services() {
           <button
             type="button"
             aria-label="Próximo serviço"
-            className={`${arrowClass} absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2`}
+            className={`${arrowClass} absolute right-2 top-1/2 z-10 -translate-y-1/2`}
             onClick={scrollNext}
           >
             <ChevronRight className="h-5 w-5" />

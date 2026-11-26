@@ -69,6 +69,9 @@
     scroll-padding-top: 5.5rem;
     overflow-x: clip;
   }
+  body {
+    max-width: 100%;
+  }
   * {
     @apply border-border;
   }
@@ -84,5 +87,36 @@
   }
   ::selection {
     background: hsl(var(--brand-terracotta) / 0.28);
+  }
+}
+
+@keyframes whatsapp-bounce {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-8px);
+  }
+  88% {
+    transform: translateY(0);
+  }
+  94% {
+    transform: translateY(-4px);
+  }
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 50;
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  animation: whatsapp-bounce 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    animation: none;
   }
 }

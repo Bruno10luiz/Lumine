@@ -45,7 +45,7 @@ export function Team() {
   }
 
   return (
-    <section className="bg-brand-cream py-20 md:py-24">
+    <section className="overflow-x-hidden bg-brand-cream py-20 md:py-24">
       <div className="container">
         <h2
           className="mb-10 text-center text-3xl font-semibold tracking-tight text-brand-teal md:text-4xl"
@@ -101,7 +101,7 @@ export function Team() {
               <button
                 type="button"
                 aria-label="Profissional anterior"
-                className={`${arrowClass} absolute left-0 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2`}
+                className={`${arrowClass} absolute left-2 top-1/2 z-10 -translate-y-1/2`}
                 onClick={scrollPrev}
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -110,7 +110,7 @@ export function Team() {
               <button
                 type="button"
                 aria-label="Próximo profissional"
-                className={`${arrowClass} absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2`}
+                className={`${arrowClass} absolute right-2 top-1/2 z-10 -translate-y-1/2`}
                 onClick={scrollNext}
               >
                 <ChevronRight className="h-5 w-5" />
