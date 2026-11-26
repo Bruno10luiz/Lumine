@@ -1,9 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import {
-  ChevronLeft,
-  ChevronRight,
   Scissors,
   Cat,
   Syringe,
@@ -63,10 +62,8 @@ const services = [
   },
 ];
 
-const arrowClass =
-  "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-brand-teal shadow-md transition-colors hover:bg-brand-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal";
-
 export function Services() {
+  const [paused, setPaused] = useState(false);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: "start",
@@ -76,13 +73,19 @@ export function Services() {
     },
   });
 
-  function scrollPrev() {
-    emblaApi?.scrollPrev();
-  }
+  useEffect(() => {
+    if (!emblaApi || paused) return;
 
-  function scrollNext() {
-    emblaApi?.scrollNext();
-  }
+    const timer = window.setInterval(() => {
+      if (emblaApi.canScrollNext()) {
+        emblaApi.scrollNext();
+      } else {
+        emblaApi.scrollTo(0);
+      }
+    }, 10000);
+
+    return () => window.clearInterval(timer);
+  }, [emblaApi, paused]);
 
   return (
     <section id="services" className="overflow-x-hidden bg-brand-teal py-20 md:py-24">
@@ -94,7 +97,13 @@ export function Services() {
           Nossos Serviços
         </h2>
 
-        <div className="relative">
+        <div
+          className="relative"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex" data-aos="fade-up">
               {services.map((item, index) => (
@@ -129,24 +138,6 @@ export function Services() {
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            aria-label="Serviço anterior"
-            className={`${arrowClass} absolute left-2 top-1/2 z-10 -translate-y-1/2`}
-            onClick={scrollPrev}
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <button
-            type="button"
-            aria-label="Próximo serviço"
-            className={`${arrowClass} absolute right-2 top-1/2 z-10 -translate-y-1/2`}
-            onClick={scrollNext}
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
         </div>
       </div>
     </section>
