@@ -1,16 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import {
-  Scissors,
-  Cat,
-  Syringe,
   Ambulance,
+  Cat,
+  ChevronLeft,
+  ChevronRight,
   Hospital,
   Microscope,
+  Scissors,
+  Syringe,
 } from "lucide-react";
 import { WhatsappLogo } from "@phosphor-icons/react";
+import { WhatsAppLink } from "./whatsapp-link";
 
 const services = [
   {
@@ -62,76 +65,182 @@ const services = [
   },
 ];
 
+const controlClass =
+  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-brand-teal shadow-md transition-colors hover:bg-brand-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal";
+
 export function Services() {
+  const hold = useRef({ pointer: false, hover: false, focus: false });
   const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [selected, setSelected] = useState(0);
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: false,
-    align: "start",
-    slidesToScroll: 1,
+    loop: true,
+    align: "center",
     breakpoints: {
-      "(min-width: 768px)": { slidesToScroll: 3 },
+      "(min-width: 768px)": { align: "start" },
     },
   });
 
+  const syncPaused = useCallback(() => {
+    const state = hold.current;
+    setPaused(state.pointer || state.hover || state.focus);
+  }, []);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
   useEffect(() => {
-    if (!emblaApi || paused) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReducedMotion(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
+    const onPointerDown = () => {
+      hold.current.pointer = true;
+      syncPaused();
+    };
+    const onPointerUp = () => {
+      hold.current.pointer = false;
+      syncPaused();
+    };
+
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    emblaApi.on("pointerDown", onPointerDown);
+    emblaApi.on("pointerUp", onPointerUp);
+
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+      emblaApi.off("pointerDown", onPointerDown);
+      emblaApi.off("pointerUp", onPointerUp);
+    };
+  }, [emblaApi, syncPaused]);
+
+  useEffect(() => {
+    if (!emblaApi || paused || reducedMotion) return;
 
     const timer = window.setInterval(() => {
-      if (emblaApi.canScrollNext()) {
-        emblaApi.scrollNext();
-      } else {
-        emblaApi.scrollTo(0);
-      }
-    }, 10000);
+      emblaApi.scrollNext();
+    }, 8000);
 
     return () => window.clearInterval(timer);
-  }, [emblaApi, paused]);
+  }, [emblaApi, paused, reducedMotion, selected]);
 
   return (
     <section id="services" className="overflow-x-hidden bg-brand-teal py-20 md:py-24">
       <div className="container">
-        <h2
-          className="mb-10 text-3xl font-semibold tracking-tight text-white md:mb-12 md:text-4xl"
-          data-aos="fade-down"
-        >
-          Nossos Serviços
-        </h2>
+        <div className="mb-6 flex flex-col gap-5 md:mb-8 md:flex-row md:items-end md:justify-between">
+          <h2
+            className="text-3xl font-semibold tracking-tight text-white md:text-4xl"
+            data-aos="fade-down"
+          >
+            Nossos Serviços
+          </h2>
+
+          <div className="flex items-center justify-center gap-2 md:justify-end">
+            <button
+              type="button"
+              className={controlClass}
+              aria-label="Serviço anterior"
+              onClick={scrollPrev}
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <div className="flex items-center" role="group" aria-label="Serviços">
+              {services.map((item, index) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  className="inline-flex h-9 w-7 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  aria-label={`Mostrar ${item.title}`}
+                  aria-current={selected === index ? "true" : undefined}
+                  onClick={() => emblaApi?.scrollTo(index)}
+                >
+                  <span
+                    className={`block rounded-full transition-all ${
+                      selected === index
+                        ? "h-2.5 w-5 bg-white"
+                        : "h-2 w-2 bg-white/45"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className={controlClass}
+              aria-label="Próximo serviço"
+              onClick={scrollNext}
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
 
         <div
-          className="relative"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
+          className="cursor-grab active:cursor-grabbing"
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "mouse") return;
+            hold.current.hover = true;
+            syncPaused();
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType !== "mouse") return;
+            hold.current.hover = false;
+            syncPaused();
+          }}
+          onFocus={() => {
+            hold.current.focus = true;
+            syncPaused();
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.contains(event.relatedTarget)) return;
+            hold.current.focus = false;
+            syncPaused();
+          }}
         >
+          <p className="sr-only" aria-live="polite">
+            {services[selected]?.title}. {selected + 1} de {services.length}.
+          </p>
+
           <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex" data-aos="fade-up">
+            <div className="flex items-stretch">
               {services.map((item, index) => (
                 <div
-                  key={index}
-                  className="min-w-0 flex-[0_0_100%] px-3 lg:flex-[0_0_calc(100%/3)]"
+                  key={item.title}
+                  className="flex min-w-0 flex-[0_0_84%] px-2 md:flex-[0_0_50%] md:px-3 lg:flex-[0_0_33.333%]"
                 >
-                  <article className="flex h-full flex-col rounded-2xl bg-white p-6 text-foreground shadow-sm">
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-terracotta/15 text-brand-terracotta [&_svg]:h-6 [&_svg]:w-6">
+                  <article className="flex h-full w-full flex-col rounded-3xl bg-white p-5 text-foreground shadow-[0_16px_40px_rgba(0,0,0,0.16)] md:p-6">
+                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-terracotta/15 text-brand-terracotta [&_svg]:h-6 [&_svg]:w-6">
                       {item.icon}
                     </div>
-                    <h3 className="text-lg font-semibold text-brand-teal">
+                    <h3 className="text-lg font-semibold text-brand-teal md:text-xl">
                       {item.title}
                     </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/75">
+                    <p className="mt-3 text-sm leading-relaxed text-foreground/75">
                       {item.description}
                     </p>
 
-                    <div className="mt-6 border-t border-border pt-4">
-                      <a
+                    <div className="mt-auto border-t border-border pt-5">
+                      <WhatsAppLink
                         target="_blank"
                         rel="noopener noreferrer"
                         href={`https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações sobre ${item.title}.`}
-                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-brand-whatsapp transition-colors hover:bg-brand-whatsapp/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-whatsapp"
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-whatsapp/10 px-3 py-2.5 text-sm font-semibold text-brand-whatsapp transition-colors hover:bg-brand-whatsapp hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-whatsapp"
                       >
                         <WhatsappLogo className="h-5 w-5" />
                         Entrar em contato
-                      </a>
+                      </WhatsAppLink>
                     </div>
                   </article>
                 </div>

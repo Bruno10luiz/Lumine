@@ -3,6 +3,7 @@ import { Phone, Siren } from "lucide-react";
 import catdogImg from "../../../public/catdog-home.webp";
 import catImg from "../../../public/bg-hero.webp";
 import Image from "next/image";
+import { WhatsAppLink } from "./whatsapp-link";
 
 const ctaClass =
   "flex w-full items-center justify-center gap-3 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal";
@@ -58,7 +59,7 @@ export function Hero() {
                 LIGAR AGORA
               </a>
 
-              <a
+              <WhatsAppLink
                 data-aos="fade-up"
                 href="https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações"
                 target="_blank"
@@ -67,7 +68,7 @@ export function Hero() {
               >
                 <WhatsappLogo className="h-5 w-5" />
                 FALAR NO WHATSAPP
-              </a>
+              </WhatsAppLink>
 
               <a
                 data-aos="fade-up"

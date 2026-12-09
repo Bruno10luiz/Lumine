@@ -1,4 +1,4 @@
-import Script from "next/script";
+import type { Metadata } from "next";
 import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AosInit } from "./_components/aos-init";
@@ -14,6 +14,12 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+export const metadata: Metadata = {
+  title: "Clínica Veterinária em Uberlândia | Lúmine",
+  description:
+    "Clínica veterinária em Uberlândia/MG. Consultas, exames e cirurgias. Fale com a Lúmine pelo WhatsApp.",
+};
 
 export default function RootLayout({
   children,
@@ -39,7 +45,6 @@ export default function RootLayout({
 
         {children}
         <AosInit />
-        <Script src="https://example.com/chat.js" strategy="lazyOnload" />
       </body>
     </html>
   );

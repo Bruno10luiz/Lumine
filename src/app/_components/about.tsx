@@ -3,6 +3,7 @@ import about1Img from "../../../public/fachada-vet.webp";
 import about2Img from "../../../public/agendar-consulta.webp";
 import { Check, MapPin } from "lucide-react";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { WhatsAppLink } from "./whatsapp-link";
 
 export function About() {
   return (
@@ -64,7 +65,7 @@ export function About() {
               </li>
             </ul>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a
+              <WhatsAppLink
                 data-aos="fade-left"
                 href="https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações"
                 target="_blank"
@@ -73,7 +74,7 @@ export function About() {
               >
                 <WhatsappLogo className="h-5 w-5 text-white" />
                 Contato via Whatsapp
-              </a>
+              </WhatsAppLink>
               <a
                 data-aos="fade-left"
                 href="#endereco"

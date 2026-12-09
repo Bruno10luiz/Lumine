@@ -1,6 +1,7 @@
 import lumineLogo from "../../../public/Lumine-logo2.webp";
 import Image from "next/image";
 import { InstagramLogo, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { WhatsAppLink } from "./whatsapp-link";
 
 const socialClass =
   "inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal-soft";
@@ -30,14 +31,14 @@ export function Footer() {
             </p>
             <p className="mb-6 text-sm text-white/85">das 08h às 20h</p>
 
-            <a
+            <WhatsAppLink
               href="https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-xl bg-brand-whatsapp px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-whatsapp/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal-soft"
             >
               Contato via WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
 
           <div>
@@ -65,7 +66,7 @@ export function Footer() {
               >
                 <InstagramLogo className="h-6 w-6" />
               </a>
-              <a
+              <WhatsAppLink
                 href="https://wa.me/5534996310107?text=Olá, vim pelo site e gostaria de mais informações."
                 target="_blank"
                 rel="noopener noreferrer"
@@ -73,9 +74,18 @@ export function Footer() {
                 className={socialClass}
               >
                 <WhatsappLogo className="h-6 w-6" />
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
+        </div>
+
+        <div className="mt-12 border-t border-white/20 pt-6">
+          <a
+            href="/politica-de-privacidade"
+            className="rounded-sm text-sm text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-teal-soft"
+          >
+            Política de Privacidade
+          </a>
         </div>
       </div>
     </footer>

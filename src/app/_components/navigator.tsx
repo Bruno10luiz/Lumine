@@ -5,11 +5,12 @@ import Image from "next/image";
 import lumineLogo from "../../../public/Lumine-logo.webp";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { Menu, X } from "lucide-react";
+import { WhatsAppLink } from "./whatsapp-link";
 
 const links = [
-  { href: "#about", label: "Sobre" },
-  { href: "#services", label: "Serviços" },
-  { href: "#endereco", label: "Localização" },
+  { href: "/#about", label: "Sobre" },
+  { href: "/#services", label: "Serviços" },
+  { href: "/#endereco", label: "Localização" },
 ];
 
 const whatsappHref =
@@ -62,7 +63,7 @@ export function Navigator() {
             ))}
           </ul>
 
-          <a
+          <WhatsAppLink
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -70,11 +71,11 @@ export function Navigator() {
           >
             <WhatsappLogo className="h-5 w-5 text-white" />
             Contato via WhatsApp
-          </a>
+          </WhatsAppLink>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <a
+          <WhatsAppLink
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -82,7 +83,7 @@ export function Navigator() {
           >
             WhatsApp
             <WhatsappLogo className="h-5 w-5 text-white" />
-          </a>
+          </WhatsAppLink>
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-brand-teal transition-colors hover:bg-brand-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
